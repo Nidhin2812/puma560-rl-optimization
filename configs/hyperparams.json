@@ -1,0 +1,50 @@
+{
+  "environment": {
+    "max_episode_steps": 180,
+    "action_scale": 0.08,
+    "success_threshold": 0.035
+  },
+  "curriculum": {
+    "enabled": true,
+    "start_level": 0.25,
+    "end_level": 1.0,
+    "ramp_fraction": 0.35
+  },
+  "PPO": {
+    "n_envs": 4,
+    "learning_rate": 0.0003,
+    "lr_schedule": "linear",
+    "n_steps": 1024,
+    "batch_size": 128,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0005,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "net_arch": {
+      "pi": [128, 128],
+      "vf": [128, 128]
+    },
+    "norm_obs": true,
+    "norm_reward": true,
+    "default_timesteps": 350000
+  },
+  "SAC": {
+    "n_envs": 1,
+    "learning_rate": 0.0003,
+    "buffer_size": 100000,
+    "batch_size": 128,
+    "learning_starts": 2000,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "train_freq": 4,
+    "gradient_steps": 2,
+    "ent_coef": "auto",
+    "net_arch": [128, 128],
+    "norm_obs": true,
+    "norm_reward": false,
+    "default_timesteps": 60000
+  }
+}

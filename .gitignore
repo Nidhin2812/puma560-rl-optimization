@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.zip
+models/
+logs/
+results/*.png
+results/*.csv
+.DS_Store
