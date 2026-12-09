@@ -47,7 +47,7 @@ If PowerShell blocks activation or `.venv\Scripts\pytest.exe` is blocked by Appl
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-## Key Improvements Over Baseline
+## Key features
 
 1. **Observation Space (`22` dims):** Added normalized joint angles `q_norm` in `[-1, 1]`, explicit target-error vector `delta = target - ee`, and Euclidean `distance`, alongside `ee`, `target`, and `previous_action`.
 2. **Non-Hackable Reward Shaping:**
