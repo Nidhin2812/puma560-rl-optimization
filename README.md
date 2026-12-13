@@ -99,11 +99,11 @@ puma560-rl-optimization/
 │   ├── v2_train.py / v2_evaluate.py / v2_generalisation.py                    # V2 RL & OOD pipeline
 │   ├── v2_visualize.py / v2_plot_results.py / v2_payload_gravity_plot.py      # V2 plotting
 │   ├── v2_control_comparison_plot.py / v2_make_media.py                       # Control comparison & GIF
-│   └── reproduce_v2_benchmarks.ps1     # Overwrite-protected Windows PowerShell reproduction script
-├── tests/                              # 23 automated pytest tests (6 V1 + 17 V2)
-├── results/                            # Benchmark CSVs, PNGs & GIFs (V1, V2, Cycle 1-4)
-├── models/                             # Excluded from Git via .gitignore; included in Complete Research Archive
-├── logs/                               # TensorBoard logs (excluded from Git; kept in Complete Research Archive)
+│   └── reproduce_v2_benchmarks.ps1     # 23 automated pytest tests (6 V1 + 17 V2)
+├── tests/                              # Benchmark CSVs, PNGs(V1, V2, Cycle 1-4)
+├── results/                           # TensorBoard logs 
+├── models/                               
+├── logs/                               
 ├── LICENSE
 ├── pyproject.toml
 ├── requirements.txt
