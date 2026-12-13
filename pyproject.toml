@@ -4,22 +4,31 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "puma560-rl-optimization"
-version = "1.0.0"
-description = "Educational 6-DOF PUMA-style robot arm motion optimization with PPO and SAC"
+version = "2.0.0"
+description = "6-DOF PUMA-560-style robot arm motion optimization with torque dynamics, gravity, payload, obstacles, PPO and SAC"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-authors = [{name = "Project contributors"}]
+authors = [{name = "Nidhin2812 and project contributors"}]
 dependencies = [
   "numpy>=1.24",
   "scipy>=1.10",
   "gymnasium>=0.29",
   "matplotlib>=3.7",
+  "pillow>=10.0",
 ]
 
 [project.optional-dependencies]
-rl = ["stable-baselines3>=2.2", "tensorboard>=2.14", "tqdm>=4.66", "rich>=13.0"]
-dev = ["pytest>=7.4", "ruff>=0.3"]
+rl = [
+  "stable-baselines3>=2.2",
+  "tensorboard>=2.14",
+  "tqdm>=4.66",
+  "rich>=13.0",
+]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.3",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -27,3 +36,11 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E402", "E501"]

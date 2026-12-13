@@ -1,10 +1,22 @@
+# Python environments & caches
 .venv/
 __pycache__/
 .pytest_cache/
+.ruff_cache/
 *.py[cod]
-*.zip
-models/
-logs/
-results/*.png
-results/*.csv
+*.egg-info/
 .DS_Store
+
+# Training logs (TensorBoard event files)
+logs/
+
+# Large / redundant trained model checkpoints & VecNormalize pickles
+# (Regenerate via scripts/train.py and scripts/v2_train.py; see README.md)
+models/
+*.zip
+*_vecnormalize.pkl
+*_replay_buffer.pkl
+
+# Benchmark CSVs and visualisations under results/ are intentionally tracked.
+# Ignore only ad-hoc scratch outputs if created locally.
+results/**/tmp_*

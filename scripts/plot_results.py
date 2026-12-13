@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import csv
 from pathlib import Path
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = ROOT / "results"
@@ -51,8 +50,20 @@ def collect_evals(algo: str) -> dict[int, list[dict]]:
 
 def plot_training_curves(ppo_hist: dict[int, list[dict]], sac_hist: dict[int, list[dict]]) -> None:
     for metric, ylabel, title, filename, is_pct in [
-        ("mean_return", "Evaluation Return", "Training Evaluation Return vs Timesteps", "training_reward_vs_timesteps.png", False),
-        ("success_rate", "Success Rate (%)", "Evaluation Success Rate vs Timesteps", "success_rate_vs_timesteps.png", True),
+        (
+            "mean_return",
+            "Evaluation Return",
+            "Training Evaluation Return vs Timesteps",
+            "training_reward_vs_timesteps.png",
+            False,
+        ),
+        (
+            "success_rate",
+            "Success Rate (%)",
+            "Evaluation Success Rate vs Timesteps",
+            "success_rate_vs_timesteps.png",
+            True,
+        ),
     ]:
         fig, ax = plt.subplots(figsize=(8.5, 5.2))
         for algo, hist_map, color in [("PPO", ppo_hist, "tab:blue"), ("SAC", sac_hist, "tab:orange")]:
@@ -138,7 +149,7 @@ def plot_ppo_vs_sac_comparison(ppo_evals: dict[int, list[dict]], sac_evals: dict
 
     fig, axes = plt.subplots(1, 4, figsize=(14, 4.2))
     metrics = ["Success Rate (%)", "Mean Final Dist (m)", "Mean Return", "Mean Steps"]
-    for ax, metric in zip(axes, metrics):
+    for ax, metric in zip(axes, metrics, strict=True):
         labels, vals, errs, colors = [], [], [], []
         if metric in ppo_s:
             labels.append("PPO")
@@ -153,7 +164,7 @@ def plot_ppo_vs_sac_comparison(ppo_evals: dict[int, list[dict]], sac_evals: dict
         bars = ax.bar(labels, vals, yerr=errs, capsize=5, color=colors, alpha=0.85)
         ax.set_title(metric)
         ax.grid(True, axis="y", alpha=0.3)
-        for bar, val in zip(bars, vals):
+        for bar, val in zip(bars, vals, strict=True):
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
                 bar.get_height(),

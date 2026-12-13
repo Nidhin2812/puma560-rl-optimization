@@ -82,7 +82,9 @@ def main() -> None:
     print(f"Algorithm: {args.algo} | Model: {model_path}")
     print(f"Episodes: {len(rows)}")
     print(f"Success rate: {np.mean([r['success'] for r in rows]):.1%} ({sum(r['success'] for r in rows)}/{len(rows)})")
-    print(f"Mean final distance: {np.mean(dists):.4f} m (best: {np.min(dists):.4f} m, median: {np.median(dists):.4f} m)")
+    print(
+        f"Mean final distance: {np.mean(dists):.4f} m (best: {np.min(dists):.4f} m, median: {np.median(dists):.4f} m)"
+    )
     print(f"Mean episode return: {np.mean(rets):.2f} +/- {np.std(rets):.2f}")
     print(f"Mean episode length: {np.mean(steps):.1f} steps")
     print(f"Mean path efficiency: {np.mean(effs):.3f} | Mean smoothness cost: {np.mean(smooth):.4f}")

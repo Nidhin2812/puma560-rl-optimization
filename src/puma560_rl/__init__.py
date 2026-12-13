@@ -1,4 +1,4 @@
-"""PUMA-style robot arm reinforcement-learning project."""
+"""PUMA-style robot arm reinforcement-learning project (V1 + V2)."""
 
 from .callbacks import CurriculumAndEvalCallback, run_evaluation_episodes
 from .environment import RobotArmReachEnv

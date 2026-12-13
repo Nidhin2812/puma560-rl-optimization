@@ -1,4 +1,5 @@
 """Small inverse-kinematics demonstration using a reachable FK target."""
+
 from pathlib import Path
 import sys
 import numpy as np
