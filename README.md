@@ -1,4 +1,4 @@
-# AI-Based Robot Arm Motion Optimization using Reinforcement Learning (PUMA 560 V1 + V2)
+# AI-Based Robot Arm Motion Optimization using Reinforcement Learning (PUMA 560)
 
 <p align="center">
   <img src="results/figures/project_banner.png" alt="PUMA-560 RL Optimization V2 Technical Banner" width="100%"/>
@@ -324,8 +324,8 @@ All `23` automated pytest tests pass locally (`6` V1 + `17` V2). `.github/workfl
 If you reference this simulation framework or benchmark in academic or portfolio work:
 
 ```bibtex
-@software{puma560_rl_optimization_v2,
-  title  = {AI-Based Robot Arm Motion Optimization using Reinforcement Learning (PUMA 560 V1 + V2)},
+@software{puma560_rl_optimization_,
+  title  = {AI-Based Robot Arm Motion Optimization using Reinforcement Learning (PUMA 560)},
   url    = {https://github.com/Nidhin2812/puma560-rl-optimization},
   year   = {2026}
 }
